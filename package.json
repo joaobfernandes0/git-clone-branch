@@ -1,0 +1,67 @@
+{
+  "name": "git-clone-branch",
+  "displayName": "Git Clone Branch",
+  "description": "Clona um repositório direto no Explorer, na pasta com o nome da branch",
+  "version": "0.7.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitCloneBranch.clone",
+        "title": "Clonar Repositório (branch → pasta)",
+        "icon": "$(repo-clone)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "gitCloneBranch.cloneView",
+          "name": "Clonar Repositório"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "gitCloneBranch.cloneView",
+        "contents": "Clone um repositório numa branch específica. A pasta de destino terá o mesmo nome da branch.\n\n[$(repo-clone) Clonar Repositório (Branch)](command:gitCloneBranch.clone)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "gitCloneBranch.clone",
+          "when": "view == gitCloneBranch.cloneView",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "gitCloneBranch.clone",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@-1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "gitCloneBranch.clone"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
