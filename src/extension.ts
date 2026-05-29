@@ -69,12 +69,20 @@ export function activate(context: vscode.ExtensionContext) {
         if (!repoUrl) { return; }
 
         const branch = await vscode.window.showInputBox({
-            title: 'Clonar Repositório — Passo 2/2',
-            prompt: 'Nome da branch (será também o nome da pasta)',
+            title: 'Clonar Repositório — Passo 2/3',
+            prompt: 'Nome da branch',
             placeHolder: '110-effective-boundary-2',
             ignoreFocusOut: true,
         });
         if (!branch) { return; }
+
+        const folderName = await vscode.window.showInputBox({
+            title: 'Clonar Repositório — Passo 3/3',
+            prompt: 'Nome da pasta de destino',
+            value: branch,
+            ignoreFocusOut: true,
+        });
+        if (!folderName) { return; }
 
         const lastDir = context.globalState.get<string>('lastCloneDir');
         const defaultUri = vscode.Uri.file(lastDir ?? os.homedir());
@@ -92,12 +100,12 @@ export function activate(context: vscode.ExtensionContext) {
         const targetDir = folderResult[0].fsPath;
         await context.globalState.update('lastCloneDir', targetDir);
 
-        const existingDir = path.join(targetDir, branch);
+        const existingDir = path.join(targetDir, folderName);
 
         // Pasta já existe — perguntar o que fazer
         if (fs.existsSync(existingDir)) {
             const choice = await vscode.window.showWarningMessage(
-                `A pasta "${branch}" já existe em ${targetDir}.`,
+                `A pasta "${folderName}" já existe em ${targetDir}.`,
                 { modal: true },
                 'Abrir existente',
                 'Clonar em nova pasta'
@@ -110,13 +118,13 @@ export function activate(context: vscode.ExtensionContext) {
                 return;
             }
 
-            // 'Clonar em nova pasta': encontra o próximo nome disponível (ex: branch-2, branch-3...)
-            const newName = nextAvailableName(branch, targetDir);
+            // 'Clonar em nova pasta': encontra o próximo nome disponível (ex: pasta-2, pasta-3...)
+            const newName = nextAvailableName(folderName, targetDir);
             await runClone(context, repoUrl, branch, newName, targetDir);
             return;
         }
 
-        await runClone(context, repoUrl, branch, branch, targetDir);
+        await runClone(context, repoUrl, branch, folderName, targetDir);
     });
 
     context.subscriptions.push(command);

@@ -2,7 +2,7 @@
   "name": "git-clone-branch",
   "displayName": "Git Clone Branch",
   "description": "Clona um repositório direto no Explorer, na pasta com o nome da branch",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "publisher": "local",
   "engines": {
     "vscode": "^1.80.0"
